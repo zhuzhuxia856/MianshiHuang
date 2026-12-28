@@ -1,0 +1,21 @@
+.model-profiles { margin-top: 16px; }
+.model-profiles .panel-head { align-items: flex-start; }
+.model-profiles-help { max-width: 560px; margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.model-profiles-body { display: grid; gap: 12px; padding: 20px; }
+.model-profile-save { display: flex; gap: 9px; align-items: center; }
+.model-profile-save input { flex: 1; min-width: 0; border: 1px solid #dcd4d8; border-radius: 7px; padding: 9px 11px; background: #fff; font-size: 12px; }
+.model-profile-list { display: grid; gap: 8px; }
+.model-profile-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 7px; background: #fff; }
+.model-profile-main { min-width: 0; display: grid; gap: 4px; }
+.model-profile-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 13px; }
+.model-profile-title .pill { display: inline-flex; align-items: center; gap: 3px; font-size: 10px; }
+.model-profile-detail { color: var(--muted); font-size: 11px; overflow-wrap: anywhere; }
+.model-profile-actions { display: flex; align-items: center; gap: 6px; flex: none; }
+.model-profile-actions .danger-text { color: var(--danger); }
+.model-profiles-loading { display: flex; justify-content: center; padding: 20px; }
+.model-profiles-empty { margin: 3px 0; color: var(--muted); font-size: 12px; }
+@media (max-width: 560px) {
+  .model-profile-save { align-items: stretch; flex-direction: column; }
+  .model-profile-item { align-items: stretch; flex-direction: column; }
+  .model-profile-actions { justify-content: flex-end; }
+}

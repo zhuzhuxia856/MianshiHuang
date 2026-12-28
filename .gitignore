@@ -1,0 +1,33 @@
+
+# Local dependencies, packaged builds, and test/browser state
+node_modules/
+**/node_modules/
+**/asar/
+**/.verification/
+**/.electron-cache/
+**/.npm-cache/
+**/out/
+**/release*/
+**/dist/
+**/outputs/
+**/scripts/account-preview-profile/
+**/__pycache__/
+**/*.py[cod]
+**/*.tsbuildinfo
+**/*.log
+**/*.sqlite*
+**/*.db
+**/*.db-*
+**/*-journal
+**/Trust Tokens*
+**/*.zip
+**/*.tar.gz
+
+# Local reports and reverse-engineering dumps
+/outputs/
+/面试帝分析/keymon_strings.txt
+/面试帝分析/zh_all.txt
+/面试帝分析/zh_feature.txt
+/inspection_wire_fit/figures/
+/excel_3d_plotter/_qa/
+/面试皇/scripts/account-preview.png

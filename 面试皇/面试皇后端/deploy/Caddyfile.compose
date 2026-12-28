@@ -1,0 +1,5 @@
+{$COACH_PUBLIC_URL} {
+	reverse_proxy coach-backend:8787 {
+		header_up X-Real-IP {remote_host}
+	}
+}

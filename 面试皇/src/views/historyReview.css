@@ -1,0 +1,74 @@
+.history-review-actions {
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.history-recordings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 15px;
+  padding: 14px 18px;
+  font-size: 13px;
+}
+.history-recordings .row svg { color: var(--brand); }
+.history-recordings .row span { color: var(--muted); font-size: 11px; }
+.history-recordings select {
+  min-height: 30px;
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 12px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--ink);
+  background: white;
+}
+
+.report-notice { margin-bottom: 15px; }
+.report-grid.report-local { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.history-report-empty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.history-answers details + details { border-top: 1px solid var(--line); }
+.history-answers summary {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr) auto 16px;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 18px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.history-answers summary::-webkit-details-marker { display: none; }
+.history-answers summary:hover { background: var(--canvas); }
+.history-answers summary:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+.history-answers summary strong { overflow-wrap: anywhere; }
+.history-answers details:not([open]) summary strong { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.history-answers summary svg, .history-answer-index, .history-answer-content time { color: var(--muted); }
+.history-answers details[open] summary svg { transform: rotate(180deg); color: var(--brand); }
+.history-answer-index { font-size: 12px; font-variant-numeric: tabular-nums; }
+.history-answer-content { margin: 0 18px 18px; padding: 10px 15px 15px; border-radius: 5px; background: var(--canvas); }
+.history-answer-content time { font-size: 11px; }
+.history-answer-content p {
+  margin: 8px 0 0;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.85;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+@media (max-width: 600px) {
+  .history-answers summary { gap: 8px; padding: 12px 10px; }
+  .history-answer-content { margin: 0 10px 10px; padding: 10px; }
+  .report-grid.report-local .metric { padding: 12px; }
+}

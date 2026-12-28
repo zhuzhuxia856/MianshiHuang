@@ -1,0 +1,12 @@
+node_modules/
+.npm-cache/
+.electron-cache/
+.verification/
+*.tsbuildinfo
+out/
+release/
+dist/
+*.log
+.env
+.env.*
+!.env.example

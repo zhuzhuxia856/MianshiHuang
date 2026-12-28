@@ -1,0 +1,39 @@
+{
+  "name": "interview-coach-backend",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Interview Coach account, billing and administration service",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "npm run build:server && npm run build:admin",
+    "build:server": "esbuild src/index.ts --bundle --platform=node --target=node24 --format=cjs --outfile=dist/server.js",
+    "build:admin": "vite build --config vite.config.ts",
+    "start": "node dist/server.js",
+    "backup": "node scripts/backup.mjs",
+    "package:deploy": "node scripts/package-deploy.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --config vitest.config.ts"
+  },
+  "dependencies": {
+    "nodemailer": "10.4.0",
+    "qrcode": "1.5.4",
+    "ws": "^8.22.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.30",
+    "@types/nodemailer": "7.0.12",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "18.3.23",
+    "@types/react-dom": "18.3.7",
+    "@types/ws": "^8.18.1",
+    "esbuild": "0.25.5",
+    "lucide-react": "0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "5.8.3",
+    "vite": "6.4.5",
+    "vitest": "4.1.12"
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "name": "interview-coach-personal",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Windows interview practice and review desktop app",
+  "main": "./out/main/index.js",
+  "author": "Personal project",
+  "license": "UNLICENSED",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "build:local": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\build-workaround.ps1 -Minify",
+    "build:server": "npm --prefix \"面试皇后端\" run build",
+    "start:server": "npm --prefix \"面试皇后端\" start",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run",
+    "build:win": "npm run build && electron-builder --win nsis",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "dependencies": {
+    "better-sqlite3": "12.4.1",
+    "dompurify": "3.2.6",
+    "lucide-react": "0.468.0",
+    "marked": "15.0.12",
+    "pdf-parse": "1.1.1",
+    "qrcode": "^1.5.4",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "zod": "3.25.76",
+    "zustand": "5.0.5"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "4.0.1",
+    "@types/better-sqlite3": "7.6.13",
+    "@types/node": "22.15.30",
+    "@types/pdf-parse": "1.1.5",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "18.3.23",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "autoprefixer": "10.4.21",
+    "electron": "38.8.6",
+    "electron-builder": "26.17.0",
+    "electron-vite": "4.0.1",
+    "postcss": "8.5.6",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.8.3",
+    "vite": "6.3.5",
+    "vitest": "3.2.4"
+  },
+  "build": {
+    "appId": "local.interview.coach",
+    "productName": "AI 面试陪练",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/main/**/*",
+      "out/preload/**/*",
+      "out/renderer/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "scripts/answer-hotkeys.ps1",
+        "to": "answer-hotkeys.ps1"
+      }
+    ],
+    "asarUnpack": [
+      "**/node_modules/better-sqlite3/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}

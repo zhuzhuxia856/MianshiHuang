@@ -1,0 +1,13 @@
+.account-benefits .section-heading { flex-wrap: wrap; }
+.account-benefits .section-heading > span, .benefit-content p, .benefit-share { font-size: 12px; line-height: 1.65; color: var(--muted); }
+.benefit-announcement, .benefit-content h3, .benefit-content form, .benefit-share { display: flex; align-items: center; gap: 8px; }
+.benefit-announcement { align-items: flex-start; background: var(--brand-soft); padding: 14px 20px; border-radius: 7px; color: var(--text); }
+.benefit-announcement p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; line-height: 1.65; }
+.benefit-announcement svg, .benefit-content h3 svg { color: var(--brand); flex: none; margin-top: 2px; }
+.benefit-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 288px), 1fr)); gap: 24px; padding: 20px; }
+.benefit-content h3 { margin: 0; font-size: 14px; }
+.benefit-content p { margin: 8px 0 0; }
+.benefit-content form, .benefit-share { margin-top: 12px; }
+.benefit-content input { min-width: 0; flex: 1; min-height: 34px; padding: 0 10px; font-size: 12px; border: 1px solid var(--line); border-radius: 5px; background: #fff; }
+.benefit-share { flex-wrap: wrap; }
+.benefit-share code { color: var(--ink); font-size: 14px; overflow-wrap: anywhere; user-select: text; }

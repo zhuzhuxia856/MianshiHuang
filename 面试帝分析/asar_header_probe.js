@@ -1,0 +1,11 @@
+const fs = require('fs');
+const fd = fs.openSync(process.argv[2], 'r');
+const probe = Buffer.alloc(4096);
+fs.readSync(fd, probe, 0, probe.length, 0);
+console.log('first 24 bytes hex:', probe.slice(0, 24).toString('hex'));
+console.log('u32@0 =', probe.readUInt32LE(0));
+console.log('u32@4 =', probe.readUInt32LE(4));
+console.log('u32@8 =', probe.readUInt32LE(8));
+const start = probe.indexOf('{"files":');
+console.log('idx of {"files":', start, ' 12 + 4byteAlign(jsonLen) expected data base');
+fs.closeSync(fd);

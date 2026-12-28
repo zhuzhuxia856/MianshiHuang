@@ -1,0 +1,21 @@
+services:
+  caddy:
+    image: ${COACH_CADDY_IMAGE:-caddy:2.10.2}
+    restart: unless-stopped
+    depends_on:
+      coach-backend:
+        condition: service_healthy
+    environment:
+      COACH_PUBLIC_URL: ${COACH_PUBLIC_URL:?Set COACH_PUBLIC_URL to the public HTTPS origin}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile.compose:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

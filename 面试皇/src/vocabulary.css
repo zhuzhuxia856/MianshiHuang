@@ -1,0 +1,26 @@
+.vocabulary-editor { margin-top: 18px; }
+.vocabulary-editor .panel-head { align-items: flex-start; }
+.vocabulary-help { max-width: 560px; margin: 6px 0 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+.vocabulary-body { display: grid; gap: 14px; padding: 20px; }
+.vocabulary-row { display: grid; grid-template-columns: minmax(150px, .8fr) minmax(220px, 1.4fr) 38px; gap: 10px; align-items: end; padding-bottom: 14px; border-bottom: 1px solid var(--canvas); }
+.vocabulary-field { display: grid; gap: 6px; min-width: 0; }
+.vocabulary-field label { color: var(--text); font-size: 11px; font-weight: 700; }
+.vocabulary-field label small { margin-left: 5px; color: var(--muted); font-weight: 400; }
+.vocabulary-field input, .vocabulary-preview textarea { width: 100%; min-width: 0; border: 1px solid #dcd4d8; border-radius: 7px; background: #fff; padding: 9px 10px; font-size: 12px; }
+.vocabulary-remove { color: var(--danger); }
+.vocabulary-add { justify-self: start; }
+.vocabulary-empty { margin: 3px 0; color: var(--muted); font-size: 12px; }
+.vocabulary-preview { display: grid; gap: 9px; margin-top: 7px; padding: 15px; border: 1px solid var(--line); border-radius: 7px; background: var(--canvas); }
+.vocabulary-preview-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; color: var(--brand); }
+.vocabulary-preview-heading h3 { margin: 0; color: var(--ink); font-size: 13px; }
+.vocabulary-preview-heading p { margin: 4px 0 0; color: var(--muted); font-size: 11px; }
+.vocabulary-preview textarea { resize: vertical; min-height: 72px; line-height: 1.6; }
+.vocabulary-preview-result { min-height: 42px; padding: 10px; border: 1px dashed var(--brand-border); border-radius: 6px; background: #fff; color: var(--text); font-size: 12px; line-height: 1.7; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 680px) {
+  .vocabulary-row { grid-template-columns: 1fr 1fr 38px; }
+}
+@media (max-width: 520px) {
+  .vocabulary-row { grid-template-columns: 1fr 38px; }
+  .vocabulary-alias-field { grid-column: 1 / 2; }
+  .vocabulary-remove { grid-column: 2; grid-row: 1 / span 2; }
+}

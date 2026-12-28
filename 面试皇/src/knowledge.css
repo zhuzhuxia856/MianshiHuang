@@ -1,0 +1,25 @@
+.knowledge-toolbar { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+.knowledge-toolbar .search { flex: 1; max-width: 520px; }
+.knowledge-count { font-size: 12px; white-space: nowrap; }
+.knowledge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 14px; }
+.knowledge-card { min-width: 0; padding: 19px 20px 15px; display: flex; flex-direction: column; min-height: 215px; }
+.knowledge-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.knowledge-card-head h2 { margin: 10px 0 0; font-size: 16px; line-height: 1.45; overflow-wrap: anywhere; }
+.knowledge-date { flex: none; font-size: 11px; }
+.knowledge-preview { flex: 1; margin: 16px 0; color: var(--text); font-size: 12px; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
+.knowledge-card-actions { display: flex; justify-content: flex-end; gap: 7px; padding-top: 12px; border-top: 1px solid var(--canvas); }
+.knowledge-card-actions .danger-text { color: var(--danger); }
+.knowledge-loading { display: flex; justify-content: center; padding: 35px; }
+.knowledge-editor { width: min(720px, calc(100vw - 32px)); }
+.knowledge-editor-body { display: grid; gap: 15px; }
+.knowledge-editor-body .field { display: grid; gap: 7px; }
+.knowledge-editor-body .field > span { color: var(--text); font-size: 12px; font-weight: 700; }
+.knowledge-editor-body input, .knowledge-editor-body select, .knowledge-editor-body textarea { width: 100%; border: 1px solid #dcd4d8; border-radius: 7px; background: #fff; padding: 10px 12px; font-size: 13px; }
+.knowledge-editor-body textarea { resize: vertical; min-height: 220px; line-height: 1.65; font-family: inherit; }
+.knowledge-editor-body small { color: var(--muted); font-size: 11px; text-align: right; }
+.knowledge-editor-actions { display: flex; justify-content: flex-end; gap: 9px; margin-top: 2px; }
+@media (max-width: 600px) {
+  .knowledge-toolbar { align-items: stretch; flex-direction: column; }
+  .knowledge-toolbar .search { max-width: none; }
+  .knowledge-card { padding: 16px; }
+}
